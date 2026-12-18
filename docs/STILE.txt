@@ -1,0 +1,142 @@
+=====================================================================
+  PORTFOLIO "CLASSICA" — LEONARD ZAHARIA
+  Guida di stile: font, colori, caratteri
+=====================================================================
+
+Tutti i valori sono definiti in css/classica.css. I colori e i font
+principali sono variabili CSS dentro :root (all'inizio del file):
+per cambiarli in tutto il sito basta modificarli lì.
+
+
+---------------------------------------------------------------------
+1. FONT
+---------------------------------------------------------------------
+
+I font sono in locale, nella cartella assets/fonts/ (formato WOFF2),
+e vengono caricati da css/fonts.css. Il sito non si collega a Google
+Fonts. Tutti e quattro hanno licenza SIL Open Font License (gratuita,
+anche per uso commerciale): i testi sono in assets/fonts/licenze/.
+Se un file manca, il browser usa i font di riserva indicati sotto.
+
+  Variabile     Font               Pesi disponibili     Font di riserva
+  -----------   ----------------   ------------------   ------------------------
+  --f-display   Archivo            400–900, larghezza   "Arial Black", sans-serif
+                                   62–125 (variabile)
+  --f-body      Inter              400, 500, 600        system-ui, sans-serif
+  --f-serif     Instrument Serif   normale e corsivo    Georgia, serif
+  --f-mono      JetBrains Mono     400, 500             ui-monospace, monospace
+
+A cosa serve ciascuno:
+
+  Archivo           Titoli grandi: nome nella hero, titoli di sezione,
+                    titoli dei progetti, card, scritte del marquee,
+                    titolo dei contatti. Usato sempre in peso 800–900 e
+                    allargato (font-stretch: 112%).
+  Inter             Testo normale: paragrafi, pulsanti, descrizioni.
+  Instrument Serif  Accenti in corsivo rosso: sottotitolo della hero
+                    ("Comunicazione visiva, 3D & product design"),
+                    "& metodo", "Parliamone.".
+  JetBrains Mono    Etichette piccole in maiuscolo: menu, logo, eyebrow
+                    "(02) Lavori selezionati", badge, chip, numeri dei
+                    progetti, footer.
+
+
+---------------------------------------------------------------------
+2. COLORI
+---------------------------------------------------------------------
+
+2.1 Palette principale (variabili in :root)
+
+  IMPORTANTE: il sito si apre in MODALITÀ SCURA (classe a11y-dark sul
+  <body>, vedi 2.3). I valori qui sotto sono quelli della modalità
+  chiara, che il visitatore attiva con "Modalità chiara" nel menu
+  accessibilità.
+
+  Variabile   Valore    Uso
+  ---------   -------   ---------------------------------------------
+  --bg        #ececec   Sfondo della pagina (grigio chiarissimo)
+  --white     #ffffff   Sfondo sezione Passioni, badge, etichette
+  --ink       #111111   Nero principale: titoli, marquee, sezione
+                        Contatti, footer, pulsante "Contattami"
+  --text      #1a1a1a   Colore del testo di base
+  --muted     #6b6b6b   Testo secondario: introduzioni, descrizioni
+  --line      #d9d9d9   Linee divisorie e bordi sottili
+  --red       #d7231e   Colore d'accento: eyebrow, punto del badge,
+                        asterischi del marquee, frecce, corsivi, "torna su"
+  --card      #f2f2f2   Sfondo delle card nella sezione Passioni
+
+2.2 Colori scritti direttamente nel CSS (non variabili)
+
+  #cfcfcf                  Sfondo della foto hero mentre si carica
+  #111111                  Sfondo delle immagini dei progetti mentre si caricano
+  #3a3a3a                  Bordo dei pulsanti chiari su sfondo nero (Contatti, lightbox)
+  #333333                  Linea sopra il footer
+  #8a8a8a                  Testo grigio del footer (copyright, privacy, cookies)
+  #bdbdbd                  Didascalia della lightbox
+  rgba(236,236,236,.92)    Sfondo semitrasparente dell'header
+  rgba(17,17,17,.94)       Sfondo scuro della lightbox
+  #fff35c                  Giallo per "Evidenzia link" (accessibilità)
+
+2.3 Temi del menu accessibilità
+
+  Modalità scura — TEMA DI BASE (body.a11y-dark, già nell'HTML; il JS la
+  toglie se si attiva "Modalità chiara" o "Contrasto elevato"):
+  le variabili diventano
+    --bg #121212   --white #1c1c1c   --text / --ink #f2f2f2
+    --muted #b5b5b5   --line #3a3a3a   --card #262626   --red #ff5a52
+    (marquee, contatti e footer passano a #000000)
+
+  Contrasto elevato (body.a11y-contrast): le variabili diventano
+    --bg #ffffff   --text / --ink / --muted / --line #000000
+    --card #ffffff   --red #b00000
+    (sui fondi neri il rosso diventa #ff5a52 per restare leggibile)
+
+
+---------------------------------------------------------------------
+3. CARATTERI (stili di testo)
+---------------------------------------------------------------------
+
+clamp(min, valore, max) significa che la dimensione cresce con la
+larghezza della finestra, ma non scende sotto "min" e non supera "max".
+
+  Elemento                 Font              Dimensione                Peso   Altri dettagli
+  ----------------------   ---------------   -----------------------   ----   -----------------------------------
+  Nome hero (h1)           Archivo           clamp(64px, 10.2vw, 148px) 900   interlinea .88, spaziatura -0.04em
+  Titolo contatti (h2)     Archivo           clamp(56px, 9vw, 130px)    900   interlinea .93, spaziatura -0.04em
+  Titolo sezione .display  Archivo           clamp(56px, 7.4vw, 108px)  900   interlinea .95, spaziatura -0.035em
+  Titolo progetto (h3)     Archivo           clamp(40px, 4.4vw, 64px)   900   interlinea 1, spaziatura -0.03em
+  Scritte marquee          Archivo           34px (24px su telefono)    800   su una riga
+  Titolo card (h3)         Archivo           26px                       900   spaziatura -0.02em
+  Sottotitolo hero         Instrument Serif  clamp(28px, 3.4vw, 48px)   400   corsivo, rosso
+  "& metodo" (.script)     Instrument Serif  clamp(44px, 5vw, 72px)     400   corsivo, rosso
+  Testo Passioni           Inter             22px (18px su telefono)    400   interlinea 1.65
+  Testi introduttivi       Inter             20px (17px su telefono)    400   interlinea 1.55, grigio
+  Testo base (body)        Inter             16px                       400   interlinea 1.6
+  Link "Vedi progetto"     Inter             17px                       600   sottolineato
+  Pulsanti grandi          Inter             18px (16px su telefono)    600
+  Pulsanti normali         Inter             15px                       600
+  Testo card               Inter             15px                       400   grigio
+  Logo                     JetBrains Mono    17px                       400   "LEONARD" in rosso
+  Menu (barra in alto)     JetBrains Mono    13.5px (14px nel menu    400   MAIUSCOLO, spaziatura 0.1em
+                                             a tendina del telefono)
+  Eyebrow, footer          JetBrains Mono    12px                       400   MAIUSCOLO, spaziatura 0.08em
+  Badge, chip, etichette   JetBrains Mono    11px                       400   MAIUSCOLO, spaziatura 0.06–0.1em
+
+Su telefono (sotto 576px) i titoli più grandi si adattano alla
+larghezza dello schermo: nome hero fino a 16vw, titoli di sezione e
+dei contatti fino a 13vw (mai più grandi dei minimi indicati sopra),
+così le parole lunghe non escono dal bordo. Il logo scende a 14px.
+
+Nota: "font leggibile" nel menu accessibilità sostituisce tutti e
+quattro i font con Verdana/Tahoma e toglie corsivi e allargamenti.
+
+3.1 Simboli speciali usati nel testo
+
+  ↗   freccia nei pulsanti "Contattami" e "@madeby_leonard"
+  →   freccia nel cerchio rosso di "Vedi progetto" e nella lightbox
+  ←   freccia "foto precedente" nella lightbox
+  *   separatore rosso tra le parole del marquee
+  —   lineetta lunga (logo "MADEBY—LEONARD", testi)
+  ·   punto mediano tra le voci (es. "3D · Grafica · Prodotto")
+  ✕   chiusura del pannello accessibilità e della lightbox
+  ◐ ☾ ▒ Aa ↔ ➚ ❚❚   icone dei pulsanti del menu accessibilità

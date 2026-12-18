@@ -1,0 +1,266 @@
+=====================================================================
+  PORTFOLIO "CLASSICA" — LEONARD ZAHARIA
+  Struttura del sito: come è fatto e dove mettere le mani
+=====================================================================
+
+È un sito statico di una sola pagina: HTML, CSS e JavaScript puri,
+senza framework, senza build e senza dipendenze da installare.
+Per vederlo basta aprire index.html nel browser.
+
+Font, colori e stili di testo sono descritti in docs/STILE.txt.
+
+
+---------------------------------------------------------------------
+1. CARTELLE E FILE
+---------------------------------------------------------------------
+
+  classica/
+  ├── index.html              L'unica pagina del sito: tutto il contenuto
+  ├── assets/                 Tutti i file usati dalla pagina
+  │   ├── favicon.ico         Icona nella scheda del browser
+  │   ├── fonts/              I 4 font del sito in formato WOFF2
+  │   │   └── licenze/        Licenze dei font (SIL Open Font License)
+  │   └── img/                Le 10 immagini usate nel sito
+  ├── css/
+  │   ├── fonts.css           Dichiarazioni @font-face dei font locali
+  │   ├── bootstrap-grid.css  Griglia di Bootstrap 5.3 (solo la griglia,
+  │   │                       niente componenti). NON modificarlo.
+  │   └── classica.css        Tutto lo stile del sito
+  ├── js/
+  │   └── classica.js         Tutte le interazioni
+  ├── docs/
+  │   ├── STILE.txt           Font, colori, caratteri
+  │   └── STRUTTURA.txt       Questo file
+  ├── riferimenti/            Immagine di riferimento, NON usata dal sito
+  │                           (esclusa da git tramite .gitignore)
+  └── .gitignore
+
+Immagini in assets/img/ e dove compaiono:
+
+  magshot leo2.png      Foto ritratto nella hero (sezione "Chi sono")
+  manifesto urbex.jpg   Progetto 01 — URBEX
+  fuoco occulto.png     Progetto 02 — Fuoco Occulto
+  curch_london.jpg      Progetto 03 — Checkmate (foto principale)
+  ponte_italy.jpg       Progetto 03 — Checkmate (solo in galleria)
+  Tavola disegno 1-100.jpg  Progetto 03 — Checkmate (solo in galleria)
+  tappi cera.JPG        Progetto 04 — WaxCaps (foto principale)
+  naso.JPG              Progetto 04 — WaxCaps (solo in galleria)
+  mano e tappo.JPG      Progetto 04 — WaxCaps (solo in galleria)
+  moschino 2.0.jpg      Progetto 05 — M0schin0 2.0
+
+Attenzione: alcuni nomi contengono spazi. Nell'HTML lo spazio va
+scritto come %20 (es. assets/img/tappi%20cera.JPG).
+
+Ordine di caricamento nel <head>: fonts.css, poi bootstrap-grid.css,
+poi classica.css. Il sito non carica nulla da server esterni. L'ordine conta: classica.css viene dopo e può
+sovrascrivere la griglia (lo fa per .container, vedi punto 3).
+Lo script js/classica.js è caricato in fondo al <body>.
+
+
+---------------------------------------------------------------------
+2. LA PAGINA, DALL'ALTO IN BASSO (index.html)
+---------------------------------------------------------------------
+
+  Blocco               Classe / id                Contenuto
+  ------------------   ------------------------   --------------------------------------
+  Link "salta"         .skip-link                 Visibile solo da tastiera (Tab)
+  Accessibilità        .a11y                      Pulsante fisso a sinistra + pannello
+  Header               .header                    Logo, menu, pulsante "Contattami".
+                                                  Resta fisso in alto (sticky)
+  Hero                 .hero  #chi-sono           Badge, nome, sottotitolo, presentazione,
+                                                  tre dati (Base/Focus/Strumenti), foto
+  Marquee              .marquee                   Fascia nera con parole che scorrono
+  Lavori               .works  #lavori            Intestazione + 5 progetti (.project)
+  Passioni             .passions  #passioni       Testo + 4 card (.card)
+  Contatti             .contact  #contatti        Titolo grande + pulsanti email e Instagram
+  Footer               .footer                    Copyright, link interni, privacy/cookies
+  Torna su             .to-top                    Pulsante rosso fisso in basso a destra
+
+Gli id (#chi-sono, #lavori, #passioni, #contatti) sono le ancore del
+menu: se ne cambi uno, aggiorna anche i link nell'header e nel footer.
+
+I commenti <!-- ============ NOME ============ --> nell'HTML separano
+i blocchi, così si trovano velocemente.
+
+
+---------------------------------------------------------------------
+3. LA GRIGLIA (Bootstrap Grid)
+---------------------------------------------------------------------
+
+Il layout a colonne usa la griglia di Bootstrap. Lo schema è sempre:
+
+  <div class="container">        larghezza massima + margini laterali
+    <div class="row">            una riga, divisa in 12 colonne
+      <div class="col-12 col-lg-6">...</div>
+      <div class="col-12 col-lg-6">...</div>
+    </div>
+  </div>
+
+Come si legge una classe di colonna:
+
+  col-12      occupa 12 colonne su 12 (tutta la riga) — su ogni schermo
+  col-sm-6    da 576px in su: metà riga
+  col-lg-7    da 992px in su: 7 colonne su 12
+  col-lg-auto da 992px in su: larga quanto il suo contenuto
+
+Sotto la larghezza indicata le colonne tornano a col-12 e si mettono
+una sotto l'altra. Punti di rottura: sm 576px, lg 992px, xl 1200px.
+
+Spazi tra le colonne (gutter):
+
+  gx-5   orizzontale 48px        gy-3   verticale 16px
+  gx-6   orizzontale 64px (*)    gy-4   verticale 24px
+  g-4    24px in entrambe        gy-5   verticale 48px
+  gx-xl-6  64px solo da 1200px in su (*)
+
+  (*) gx-6 e gx-xl-6 non esistono in Bootstrap: sono definite in
+      css/classica.css, sezione "Griglia (Bootstrap Grid)".
+
+Altre classi di bootstrap-grid.css usate:
+  align-items-center       in una .row centra verticalmente le colonne;
+                           nelle card centra il contenuto in orizzontale
+  justify-content-between  spinge le colonne ai lati (footer)
+  justify-content-center   nelle card centra il contenuto in verticale
+  text-center              testo centrato (card della sezione Passioni)
+
+Come è divisa ogni sezione:
+
+  Sezione          Schermo grande (≥ 992px)                Sotto 992px
+  --------------   -------------------------------------   -------------------
+  Hero             testo col-lg-7  |  foto col-lg-5        uno sotto l'altro
+  Intestazione     titolo col-lg-8 |  testo col-lg-4       uno sotto l'altro
+  Lavori
+  Ogni progetto    immagine col-lg-6 | testo col-lg-6      uno sotto l'altro
+  Passioni         titolo col-lg-6 |  testo col-lg-6       uno sotto l'altro
+  Card             4 per riga (col-lg-3)                   2 per riga (col-sm-6),
+                                                           1 sotto 576px
+  Contatti         una colonna col-12                      uguale
+  Footer           3 blocchi affiancati (col-lg-auto)      uno sotto l'altro
+
+Il .container è personalizzato in classica.css: margini laterali di
+64px (32px sotto 992px, 20px sotto 576px, variabile --gutter) e
+contenuto largo al massimo 1312px (variabile --container).
+
+Elementi NON fatti con la griglia (usano flexbox, perché sono
+componenti in riga e non colonne): header, marquee, i tre dati della
+hero, le chip, i pulsanti dei contatti, il pannello accessibilità.
+
+Regola importante: bordi e padding vanno messi su un elemento che
+CONTIENE la .row (es. .section-head, .project), non sulla .row
+stessa, perché la .row ha margini negativi ai lati.
+
+
+---------------------------------------------------------------------
+4. IL CSS (css/classica.css)
+---------------------------------------------------------------------
+
+Il file è diviso in blocchi con un titolo in commento, in questo
+ordine:
+
+   1. :root               Variabili: colori, font, larghezze, raggio angoli
+   2. Reset e base        box-sizing, body, img, link, liste
+   3. Griglia             Personalizzazione .container, gx-6, gx-xl-6
+   4. Tipografia comune   .eyebrow, .display, .script
+   5. Bottoni             .btn, .btn--dark, .btn--red, .btn--outline
+   6. HEADER
+   7. HERO
+   8. MARQUEE             Animazione @keyframes marquee (30 secondi)
+   9. LAVORI              .section-head, .project, .chips, .link-arrow
+  10. PASSIONI            .passions__text, .cards, .card
+  11. CONTATTI
+  12. FOOTER
+  13. STATI DAL JS        Classi aggiunte dallo script (vedi punto 5)
+  14. ACCESSIBILITÀ       Pannello + effetti di ogni opzione sulla pagina
+  15. TORNA SU
+  16. LIGHTBOX
+  17. RESPONSIVE          Regole per schermi sotto 992px e sotto 576px
+  18. prefers-reduced-motion  Ferma le animazioni se il sistema lo chiede
+
+Nomi delle classi: si segue lo schema BEM.
+  .blocco               es. .project
+  .blocco__elemento     es. .project__title (una parte del blocco)
+  .blocco--variante     es. .btn--dark (una versione diversa)
+  .is-qualcosa          stato attivato dal JavaScript (es. .is-open)
+
+Per cambiare un colore o un font in tutto il sito: modifica la
+variabile in :root, non i singoli elementi.
+
+
+---------------------------------------------------------------------
+5. IL JAVASCRIPT (js/classica.js)
+---------------------------------------------------------------------
+
+Tutto parte quando la pagina è caricata (DOMContentLoaded). Il file è
+diviso in 9 parti numerate nei commenti:
+
+  1. Header          Aggiunge .is-scrolled all'header (ombra) appena si scorre
+  2. Menu mobile     Crea il pulsante a due linee (.nav-toggle, visibile solo
+                     sotto 992px) e apre/chiude il menu
+                     aggiungendo .menu-open al <body>. Esc lo chiude
+  3. Scroll morbido  I link "#..." scorrono fino alla sezione tenendo conto
+                     dell'altezza dell'header
+  4. Link attivo     Colora di rosso (.is-active) la voce del menu della
+                     sezione che si sta guardando
+  5. Comparsa        Fa apparire dal basso intestazioni, progetti, card e
+                     contatti (.reveal → .is-visible). Le card arrivano
+                     una dopo l'altra
+  6. Anno footer     Scrive l'anno corrente nel copyright
+  7. Torna su        Mostra il pulsante dopo aver scorso quasi uno schermo
+  8. Lightbox        Clic (o Invio) su "Vedi progetto" apre a schermo intero
+                     le foto del progetto, tutte affiancate: la principale
+                     più quelle in .project__extra (su telefono una sotto
+                     l'altra). Le foto nella pagina non sono cliccabili.
+                     Esc, ✕ o clic sullo sfondo per chiudere. Il codice HTML
+                     della lightbox è creato dal JS
+  9. Accessibilità   Gestisce il pannello: dimensione testo (100–175%) e
+                     8 opzioni. Ogni opzione aggiunge una classe al <body>
+                     (es. .a11y-grayscale) e il CSS fa il resto. Le scelte sono
+                     salvate nel browser (localStorage, chiave
+                     "lz-accessibilita") e restano alla visita successiva.
+                     "Contrasto elevato" e "Modalità chiara" si escludono.
+                     La modalità scura è il tema di base: <body> parte con
+                     .a11y-dark e il JS la toglie con "Modalità chiara" o
+                     "Contrasto elevato"
+
+Attenzione: lo script cerca gli elementi per classe. Se rinomini una
+di queste classi nell'HTML, aggiorna anche classica.js:
+  .header  .header__inner  .nav  .footer__copy  .to-top
+  .project__media  .link-arrow  .section-head  .project
+  .passions__head  .card  .contact__title  .contact__actions
+  e tutte le classi .a11y__...
+
+
+---------------------------------------------------------------------
+6. OPERAZIONI FREQUENTI
+---------------------------------------------------------------------
+
+Aggiungere un progetto
+  1. Metti l'immagine in assets/img/
+  2. In index.html copia un blocco <article class="project"> ... </article>
+     e incollalo dopo l'ultimo
+  3. Cambia immagine (src e alt), numero ("06 / 06"), categoria, titolo,
+     chip e descrizione
+  4. Aggiorna il totale negli altri progetti ("01 / 06", "02 / 06"...)
+  La galleria e l'animazione di comparsa lo includono da sole.
+
+Aggiungere foto alla galleria di un progetto
+  Metti le foto in assets/img/ e aggiungile nel blocco
+  <div class="project__extra" hidden> in fondo all'<article> (vedi
+  Checkmate; se non c'è, copialo). Sono nascoste nella pagina e
+  compaiono solo aprendo "Vedi progetto", affiancate alla principale.
+
+Aggiungere una card nelle Passioni
+  Copia un blocco <div class="col-12 col-sm-6 col-lg-3"> con la sua
+  .card dentro. Con 4 card per riga, la quinta va a capo.
+
+Aggiungere una voce al menu
+  Aggiungi il link in <nav class="nav"> e una <section> con l'id
+  corrispondente. Il link attivo funziona da solo.
+
+Cambiare la foto ritratto
+  Sostituisci il file in assets/img/ (o cambia src nella hero). La foto
+  è mostrata in bianco e nero dal CSS (filter: grayscale).
+
+Link ancora da completare
+  I link "Privacy policy" / "Cookies
+  policy" puntano a "#": non portano ancora da nessuna parte.

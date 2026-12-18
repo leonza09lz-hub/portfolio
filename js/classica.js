@@ -127,42 +127,42 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- 8. Lightbox: foto intera al click ---------- */
-  const photos = [...document.querySelectorAll(".hero__photo img, .project__media img")];
-
+  /* ---------- 8. Lightbox: foto del progetto da "Vedi progetto" ---------- */
+  // Ogni progetto mostra insieme, affiancate, la foto principale
+  // (.project__media img) e le eventuali foto nascoste in .project__extra.
+  // Le foto nella pagina non sono cliccabili: si apre solo da "Vedi progetto".
   const lightbox = document.createElement("div");
   lightbox.className = "lightbox";
   lightbox.setAttribute("role", "dialog");
   lightbox.setAttribute("aria-modal", "true");
-  lightbox.setAttribute("aria-label", "Foto a schermo intero");
+  lightbox.setAttribute("aria-label", "Foto del progetto");
   lightbox.innerHTML = `
     <button class="lightbox__close" type="button" aria-label="Chiudi">✕</button>
-    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Foto precedente">←</button>
     <figure class="lightbox__figure">
-      <img class="lightbox__img" alt="">
+      <div class="lightbox__row"></div>
       <figcaption class="lightbox__caption"></figcaption>
     </figure>
-    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Foto successiva">→</button>
   `;
   document.body.appendChild(lightbox);
 
-  const lbImg = lightbox.querySelector(".lightbox__img");
+  const lbRow = lightbox.querySelector(".lightbox__row");
   const lbCaption = lightbox.querySelector(".lightbox__caption");
   const lbClose = lightbox.querySelector(".lightbox__close");
-  let current = 0;
   let lastFocus = null;
 
-  const showPhoto = (index) => {
-    current = (index + photos.length) % photos.length;
-    const img = photos[current];
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt;
-    lbCaption.textContent = `${String(current + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")} — ${img.alt}`;
-  };
-
-  const openLightbox = (index) => {
+  const openLightbox = (gallery, title) => {
     lastFocus = document.activeElement;
-    showPhoto(index);
+    lbRow.replaceChildren(
+      ...gallery.map((img) => {
+        const copy = document.createElement("img");
+        copy.className = "lightbox__img";
+        copy.src = img.currentSrc || img.src;
+        copy.alt = img.alt;
+        return copy;
+      })
+    );
+    // una foto: la sua descrizione; più foto: il nome del progetto
+    lbCaption.textContent = gallery.length > 1 ? `${title} — ${gallery.length} foto` : gallery[0].alt;
     lightbox.classList.add("is-open");
     document.body.classList.add("lightbox-open");
     lbClose.focus();
@@ -174,32 +174,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (lastFocus) lastFocus.focus();
   };
 
-  photos.forEach((img, i) => {
-    img.tabIndex = 0;
-    img.setAttribute("role", "button");
-    img.addEventListener("click", () => openLightbox(i));
-    img.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openLightbox(i);
-      }
+  document.querySelectorAll(".project").forEach((project) => {
+    const link = project.querySelector(".link-arrow");
+    const gallery = [...project.querySelectorAll(".project__media img, .project__extra img")];
+    if (!link || !gallery.length) return;
+    const title = project.querySelector(".project__title")?.textContent.trim() || "";
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      openLightbox(gallery, title);
     });
   });
 
   lbClose.addEventListener("click", closeLightbox);
-  lightbox.querySelector(".lightbox__nav--prev").addEventListener("click", () => showPhoto(current - 1));
-  lightbox.querySelector(".lightbox__nav--next").addEventListener("click", () => showPhoto(current + 1));
 
-  // click sullo sfondo scuro = chiudi
+  // clic sullo sfondo scuro (fuori dalle foto) = chiudi
   lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox || e.target.classList.contains("lightbox__figure")) closeLightbox();
+    if (e.target === lightbox || e.target.classList.contains("lightbox__figure") ||
+        e.target.classList.contains("lightbox__row")) closeLightbox();
   });
 
   document.addEventListener("keydown", (e) => {
-    if (!lightbox.classList.contains("is-open")) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") showPhoto(current - 1);
-    if (e.key === "ArrowRight") showPhoto(current + 1);
+    if (e.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
   });
 
   /* ---------- 9. Menu accessibilità ---------- */
@@ -214,12 +210,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const sizeValue = a11y.querySelector(".a11y__size-value");
 
     // opzioni che non possono stare attive insieme
-    const EXCLUSIVE = { contrast: "dark", dark: "contrast" };
+    // (il contrasto elevato è un tema chiaro: con lui la modalità chiara non serve)
+    const EXCLUSIVE = { contrast: "light", light: "contrast" };
+    const KNOWN = [...optButtons].map((btn) => btn.dataset.a11y);
 
     let settings = { size: 0, options: [] };
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      if (saved && Array.isArray(saved.options)) settings = saved;
+      if (saved && Array.isArray(saved.options)) {
+        // tiene solo le opzioni che esistono ancora (es. la vecchia "dark")
+        settings = { size: Number(saved.size) || 0, options: saved.options.filter((o) => KNOWN.includes(o)) };
+      }
     } catch (_) { /* nessuna impostazione salvata */ }
 
     const save = () => {
@@ -240,6 +241,10 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.classList.toggle(`a11y-${name}`, on);
         btn.setAttribute("aria-pressed", String(on));
       });
+
+      // modalità scura di base: si toglie con "Modalità chiara" o "Contrasto elevato"
+      const light = settings.options.includes("light") || settings.options.includes("contrast");
+      document.body.classList.toggle("a11y-dark", !light);
     };
 
     const openA11y = () => {

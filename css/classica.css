@@ -3,7 +3,7 @@
    ========================================================= */
 
 :root {
-  --bg: #f2f2f2;
+  --bg: #ececec;
   --white: #ffffff;
   --ink: #111111;
   --text: #1a1a1a;
@@ -36,6 +36,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;   /* niente scorrimento laterale su telefono */
 }
 
 img { display: block; max-width: 100%; }
@@ -43,11 +44,18 @@ a { color: inherit; text-decoration: none; }
 ul { margin: 0; padding: 0; list-style: none; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
+/* ---------- Griglia (Bootstrap Grid) ----------
+   Layout: .container > .row > .col-*  (vedi css/bootstrap-grid.css).
+   Qui adattiamo solo margini laterali e larghezza massima del container. */
 .container {
-  width: 100%;
+  --bs-gutter-x: calc(var(--gutter) * 2);   /* padding laterale = var(--gutter) */
   max-width: calc(var(--container) + var(--gutter) * 2);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+}
+
+/* Spaziatura tra colonne più ampia di quelle di Bootstrap (gx-5 = 3rem) */
+.gx-6 { --bs-gutter-x: 4rem; }
+@media (min-width: 1200px) {
+  .gx-xl-6 { --bs-gutter-x: 4rem; }
 }
 
 /* ---------- Tipografia comune ---------- */
@@ -118,7 +126,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(242, 242, 242, .92);
+  background: rgba(236, 236, 236, .92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -131,7 +139,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
 .logo {
   font-family: var(--f-mono);
-  font-size: 15px;
+  font-size: 17px;
   letter-spacing: .02em;
   color: var(--ink);
 }
@@ -140,7 +148,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .nav { display: flex; gap: 40px; }
 .nav a {
   font-family: var(--f-mono);
-  font-size: 12px;
+  font-size: 13.5px;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink);
@@ -153,12 +161,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
    ========================================================= */
 .hero { padding: 80px 0 96px; }
 
-.hero__grid {
-  display: grid;
-  grid-template-columns: 1fr 520px;
-  gap: 64px;
-  align-items: start;
-}
 .hero__text { padding-top: 22px; }
 
 .badge {
@@ -180,6 +182,11 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   height: 7px;
   border-radius: 50%;
   background: var(--red);
+  animation: blink 2.4s ease-in-out infinite;   /* lampeggio lento */
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .15; }
 }
 
 .hero__title {
@@ -212,11 +219,15 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 
 .hero__meta {
   display: flex;
-  gap: 48px;
+  gap: 32px;
   margin-top: 34px;
   padding-top: 30px;
   border-top: 1px solid var(--line);
 }
+/* Focus e Strumenti si dividono lo spazio (vanno a capo sotto i 200px) */
+.hero__meta > div { flex: 1 1 200px; }
+/* Base resta larga quanto il suo testo, su una sola riga */
+.hero__meta > div:first-child { flex: 0 0 auto; }
 .hero__meta dt {
   font-family: var(--f-mono);
   font-size: 11px;
@@ -244,20 +255,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   object-fit: cover;
   object-position: center top;
   filter: grayscale(1);
-}
-
-.tag-label {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--white);
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink);
 }
 
 /* =========================================================
@@ -290,8 +287,10 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   font-family: var(--f-display);
   font-weight: 800;
   font-size: 34px;
+  line-height: 1;
   color: var(--red);
-  transform: translateY(-8px);
+  /* l'asterisco nel font sta in alto: lo abbassiamo al centro delle scritte */
+  transform: translateY(.25em);
 }
 @keyframes marquee {
   to { transform: translateX(-50%); }
@@ -303,10 +302,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .works { padding: 136px 0 96px; }
 
 .section-head {
-  display: grid;
-  grid-template-columns: 1fr 400px;
-  gap: 64px;
-  align-items: start;
   padding-bottom: 76px;
   border-bottom: 1px solid var(--line);
 }
@@ -318,10 +313,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 }
 
 .project {
-  display: grid;
-  grid-template-columns: 680px 1fr;
-  gap: 64px;
-  align-items: center;
   padding: 48px 0 72px;
   border-bottom: 1px solid var(--line);
 }
@@ -337,9 +328,13 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .6s ease;
 }
-.project:hover .project__media img { transform: scale(1.04); }
+/* foto verticale: il riquadro è orizzontale e la taglia, così
+   mostriamo la parte alta (dove ci sono i tappi) invece del centro */
+.project__media--top img { object-position: center 22%; }
+/* foto con sfondo chiaro: fondo del riquadro bianco invece che nero,
+   altrimenti il nero si intravede come una linea sugli angoli stondati */
+.project__media--light { background: #fff; }
 
 .project__top {
   display: flex;
@@ -397,10 +392,14 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   font-weight: 600;
   font-size: 17px;
   color: var(--ink);
+}
+/* sottolineato solo il testo: se fosse sul link intero,
+   la linea passerebbe anche sotto il cerchio rosso */
+.link-arrow__text {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.link-arrow span {
+.link-arrow__icon {
   display: grid;
   place-items: center;
   width: 36px;
@@ -409,10 +408,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   background: var(--red);
   color: var(--white);
   font-size: 15px;
-  text-decoration: none;
   transition: transform .25s ease;
 }
-.link-arrow:hover span { transform: translateX(4px); }
+.link-arrow:hover .link-arrow__icon { transform: translateX(4px); }
 
 /* =========================================================
    PASSIONI
@@ -422,12 +420,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   padding: 140px 0 140px;
 }
 
-.passions__head {
-  display: grid;
-  grid-template-columns: 1fr 608px;
-  gap: 64px;
-  align-items: start;
-}
 .passions__text {
   padding-top: 40px;
   font-size: 22px;
@@ -437,15 +429,11 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .passions__text p + p { margin-top: 28px; }
 .passions__text .muted { color: var(--muted); }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-top: 68px;
-}
+.cards { margin-top: 68px; }
 .card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   min-height: 260px;
   padding: 28px 28px 32px;
   background: var(--card);
@@ -459,7 +447,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   color: var(--red);
 }
 .card h3 {
-  margin-top: auto;
+  margin-top: 20px;   /* contenuto centrato nella card (classi Bootstrap nell'HTML) */
   font-family: var(--f-display);
   font-weight: 900;
   font-stretch: 112%;
@@ -516,10 +504,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .footer { background: var(--ink); }
 
 .footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
   padding-top: 32px;
   padding-bottom: 48px;
   position: relative;
@@ -822,12 +806,10 @@ body.a11y-dark {
 .a11y-dark .footer__nav a { color: #f2f2f2; }
 .a11y-dark .btn--dark,
 .a11y-dark .to-top:hover { background: #f2f2f2; color: #121212; }
-.a11y-dark .tag-label { background: #121212; }
 .a11y-dark .btn--outline { color: #f2f2f2; }
 .a11y-dark .btn--outline:hover { background: #f2f2f2; color: #121212; }
 .a11y-dark .a11y__toggle { background: #f2f2f2; color: #121212; }
-.a11y-dark .lightbox__close,
-.a11y-dark .lightbox__nav { color: #f2f2f2; }
+.a11y-dark .lightbox__close { color: #f2f2f2; }
 .a11y-dark .a11y__opt[aria-pressed="true"] { color: #121212; }
 .a11y-dark .a11y__close:hover,
 .a11y-dark .a11y__size button:hover { color: #121212; }
@@ -886,6 +868,19 @@ body.a11y-readable {
   padding: 0 4px;
   border-radius: 4px;
 }
+/* "Vedi progetto": evidenziato solo il testo, non il cerchio rosso */
+.a11y-links main a.link-arrow {
+  text-decoration: none !important;
+  background: none;
+  padding: 0;
+}
+.a11y-links .link-arrow__text {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  background: #fff35c;
+  padding: 0 4px;
+  border-radius: 4px;
+}
 
 /* Cursore grande */
 .a11y-cursor,
@@ -906,7 +901,7 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
 .a11y-nomotion .marquee__track { flex-wrap: wrap; width: auto; row-gap: 12px; }
 .a11y-nomotion .marquee__track > :nth-child(n + 11) { display: none; }
 
-@media (max-width: 560px) {
+@media (max-width: 575.98px) {
   .a11y__toggle { width: 44px; height: 48px; top: auto; bottom: 16px; transform: none; }
   .a11y__toggle:hover { width: 44px; }
   .a11y__panel { top: auto; bottom: 76px; left: 12px; transform: translate(-24px, 0); }
@@ -945,16 +940,14 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
 .to-top.is-visible:hover { transform: translateY(-3px); }
 .to-top svg { width: 22px; height: 22px; }
 
-@media (max-width: 560px) {
+@media (max-width: 575.98px) {
   .to-top { right: 16px; bottom: 16px; width: 46px; height: 46px; }
 }
 
 /* =========================================================
-   LIGHTBOX (foto intera al click)
+   LIGHTBOX (foto del progetto da "Vedi progetto")
+   Le foto di un progetto si vedono tutte insieme, affiancate.
    ========================================================= */
-.hero__photo img,
-.project__media img { cursor: zoom-in; }
-
 .lightbox-open { overflow: hidden; }
 
 .lightbox {
@@ -964,8 +957,7 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  padding: 64px 32px;
+  padding: 80px 32px 40px;
   background: rgba(17, 17, 17, .94);
   backdrop-filter: blur(6px);
   opacity: 0;
@@ -978,7 +970,7 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
 }
 
 .lightbox__figure {
-  flex: 1;
+  width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -987,11 +979,28 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
   gap: 18px;
   min-width: 0;
 }
+
+/* riga delle foto: si dividono la larghezza in parti uguali */
+.lightbox__row {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
 .lightbox__img {
+  /* larga quanto la foto (non un riquadro fisso), così gli angoli
+     arrotondati cadono sugli angoli veri dell'immagine */
+  flex: 0 1 auto;
+  min-width: 0;
+  width: auto;
+  height: auto;
   max-width: 100%;
-  max-height: calc(100% - 40px);
-  object-fit: contain;
-  border-radius: 12px;
+  max-height: 100%;
+  object-fit: contain;    /* foto intera, mai tagliata né deformata */
+  border-radius: var(--radius);   /* stessi angoli delle foto nella pagina */
   transform: scale(.96);
   transition: transform .35s cubic-bezier(.2, .7, .2, 1);
 }
@@ -1006,50 +1015,49 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
   text-align: center;
 }
 
-.lightbox__close,
-.lightbox__nav {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border: 1px solid #3a3a3a;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--white);
-  font-size: 20px;
-  cursor: pointer;
-  transition: background .2s ease, border-color .2s ease;
-}
-.lightbox__close:hover,
-.lightbox__nav:hover {
-  background: var(--red);
-  border-color: var(--red);
-}
 .lightbox__close {
   position: absolute;
   top: 20px;
   right: 20px;
+  display: grid;
+  place-items: center;
   width: 44px;
   height: 44px;
+  border: 1px solid #3a3a3a;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--white);
   font-size: 16px;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.lightbox__close:hover {
+  background: var(--red);
+  border-color: var(--red);
 }
 
-@media (max-width: 560px) {
-  .lightbox { padding: 72px 12px 24px; gap: 8px; }
-  .lightbox__nav { width: 40px; height: 40px; font-size: 16px; }
+/* telefono: troppo stretto per affiancarle, le foto vanno una sotto l'altra e si scorre */
+@media (max-width: 575.98px) {
+  .lightbox { padding: 72px 12px 24px; }
+  .lightbox__row {
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+  .lightbox__img {
+    flex: none;
+    width: 100%;
+    max-height: none;
+  }
 }
+
 
 /* =========================================================
    RESPONSIVE
+   Colonne e impilamento li gestisce la griglia (col-lg-*, col-sm-*).
+   I punti di rottura seguono quelli di Bootstrap: sm 576px, lg 992px.
    ========================================================= */
-@media (max-width: 1200px) {
-  .hero__grid    { grid-template-columns: 1fr 420px; }
-  .project       { grid-template-columns: 1fr 1fr; gap: 48px; }
-  .passions__head{ grid-template-columns: 1fr 1fr; }
-}
-
-@media (max-width: 960px) {
+@media (max-width: 991.98px) {
   :root { --gutter: 32px; }
 
   .header__inner > .btn--dark { margin-left: auto; }
@@ -1081,31 +1089,31 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
     transform: none;
   }
 
-  .hero__grid,
-  .section-head,
-  .project,
-  .passions__head { grid-template-columns: 1fr; }
-
   .hero__photo { max-width: 520px; }
   .hero__meta  { flex-wrap: wrap; gap: 28px; }
 
   .section-head__lead { margin-top: 0; }
-  .project { padding: 40px 0 56px; gap: 32px; }
-
-  .cards { grid-template-columns: repeat(2, 1fr); }
-
-  .footer__inner { flex-direction: column; align-items: flex-start; }
+  .passions__text { padding-top: 8px; }
+  .project { padding: 40px 0 56px; }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 575.98px) {
   :root { --gutter: 20px; }
 
   .header__inner { height: 72px; }
   .nav { top: 72px; }
+  .logo { font-size: 14px; }
   .btn--dark { padding: 11px 18px; font-size: 14px; }
 
   .hero { padding: 48px 0 64px; }
-  .badge { font-size: 9px; }
+  .badge { font-size: 10px; line-height: 1.4; }
+
+  /* titoli grandi: legati alla larghezza dello schermo, così le parole
+     lunghe (Zaharia, Passioni, progetto) non escono dal bordo */
+  .hero__title    { font-size: min(16vw, 64px); }
+  .display,
+  .contact__title { font-size: min(13vw, 56px); }
+  .hero__meta     { gap: 20px; }
   .hero__intro,
   .project__desc,
   .section-head__lead { font-size: 17px; }
@@ -1117,18 +1125,23 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
   .passions,
   .contact { padding: 88px 0; }
 
+  .section-head  { padding-bottom: 48px; }
   .passions__text { font-size: 18px; }
-  .cards { grid-template-columns: 1fr; }
+  .cards { margin-top: 40px; }
   .card  { min-height: 200px; }
 
   .btn--red,
   .btn--outline { padding: 18px 26px; font-size: 16px; }
+  /* pulsanti dei contatti: uno sotto l'altro, larghi quanto lo schermo */
+  .contact__actions { gap: 12px; margin-top: 48px; }
+  .contact__actions .btn { width: 100%; justify-content: center; }
 
   .footer__nav,
   .footer__legal { flex-wrap: wrap; gap: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee__track { animation: none; }
+  .marquee__track,
+  .badge__dot { animation: none; }
   * { transition: none !important; }
 }

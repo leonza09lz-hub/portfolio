@@ -6,15 +6,16 @@
   <title>Leonard Zaharia — Comunicazione visiva, 3D e product design</title>
   <meta name="description" content="Portfolio di Leonard Zaharia, studente di Design all'Università della Repubblica di San Marino.">
 
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="assets/favicon.ico">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Font in locale (assets/fonts/): nessun collegamento a Google -->
+  <link rel="stylesheet" href="css/fonts.css">
 
-  <link rel="stylesheet" href="css%20classica.css">
+  <!-- Griglia: Bootstrap Grid (container / row / col) -->
+  <link rel="stylesheet" href="css/bootstrap-grid.css">
+  <link rel="stylesheet" href="css/classica.css">
 </head>
-<body>
+<body class="a11y-dark"><!-- modalità scura di base: "Modalità chiara" nel menu accessibilità la toglie -->
 
   <a href="#top" class="skip-link">Salta al contenuto</a>
 
@@ -47,8 +48,8 @@
         <button type="button" class="a11y__opt" data-a11y="contrast" aria-pressed="false">
           <span class="a11y__ico">◐</span>Contrasto elevato
         </button>
-        <button type="button" class="a11y__opt" data-a11y="dark" aria-pressed="false">
-          <span class="a11y__ico">☾</span>Modalità scura
+        <button type="button" class="a11y__opt" data-a11y="light" aria-pressed="false">
+          <span class="a11y__ico">☀</span>Modalità chiara
         </button>
         <button type="button" class="a11y__opt" data-a11y="grayscale" aria-pressed="false">
           <span class="a11y__ico">▒</span>Scala di grigi
@@ -94,40 +95,45 @@
 
     <!-- ============ HERO / CHI SONO ============ -->
     <section class="hero" id="chi-sono">
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <p class="badge"><span class="badge__dot"></span>Studente di design — disponibile per collaborazioni</p>
+      <div class="container">
+        <div class="row gx-6 gy-5">
 
-          <h1 class="hero__title">Leonard<br>Zaharia</h1>
+          <div class="col-12 col-lg-7 hero__text">
+            <p class="badge"><span class="badge__dot"></span>Studente di design — disponibile per collaborazioni</p>
 
-          <p class="hero__subtitle">Comunicazione visiva, 3D &amp; product design</p>
+            <h1 class="hero__title">Leonard<br>Zaharia</h1>
 
-          <p class="hero__intro">
-            Ciao, sono Leonard: ho 22 anni e studio Design all’Università
-            della Repubblica di San Marino. Mi occupo di comunicazione
-            visiva e di design del prodotto, sia fisico che digitale.
-          </p>
+            <p class="hero__subtitle">Comunicazione visiva, 3D &amp; product design</p>
 
-          <dl class="hero__meta">
-            <div>
-              <dt>Base</dt>
-              <dd>San Marino</dd>
-            </div>
-            <div>
-              <dt>Focus</dt>
-              <dd>3D · Grafica · Prodotto</dd>
-            </div>
-            <div>
-              <dt>Strumenti</dt>
-              <dd>Blender · Rhino · Illustrator</dd>
-            </div>
-          </dl>
+            <p class="hero__intro">
+              Ciao, sono Leonard: ho 22 anni e studio Design all’Università
+              della Repubblica di San Marino. Mi occupo di comunicazione
+              visiva e di design del prodotto, sia fisico che digitale.
+            </p>
+
+            <dl class="hero__meta">
+              <div>
+                <dt>Base</dt>
+                <dd>San Marino · Italia</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Progettazione 3D · Graphic design · Product design · UX/UI design</dd>
+              </div>
+              <div>
+                <dt>Strumenti</dt>
+                <dd>Adobe · Rhinoceros 8 · Blender · DaVinci Resolve · Visual Studio Code</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <figure class="hero__photo">
+              <img src="assets/img/magshot%20leo2.png" alt="Ritratto in bianco e nero di Leonard Zaharia">
+            </figure>
+          </div>
+
         </div>
-
-        <figure class="hero__photo">
-          <img src="immagine%20di%20riferimento/magshot%20leo2.png" alt="Ritratto in bianco e nero di Leonard Zaharia">
-          <figcaption class="tag-label">(01) Chi sono</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -150,201 +156,250 @@
     <!-- ============ LAVORI ============ -->
     <section class="works" id="lavori">
       <div class="container">
+
         <div class="section-head">
-          <div>
-            <p class="eyebrow">(02) Lavori selezionati</p>
-            <h2 class="display">Cosa faccio</h2>
+          <div class="row gx-6 gy-4">
+            <div class="col-12 col-lg-8">
+              <p class="eyebrow">(02) Lavori selezionati</p>
+              <h2 class="display">Cosa faccio</h2>
+            </div>
+            <div class="col-12 col-lg-4">
+              <p class="section-head__lead">
+                Una selezione di progetti tra grafica, fotografia e
+                modellazione 3D — dall’idea su carta al render finale.
+              </p>
+            </div>
           </div>
-          <p class="section-head__lead">
-            Una selezione di progetti tra grafica, fotografia e
-            modellazione 3D — dall’idea su carta al render finale.
-          </p>
         </div>
 
         <article class="project">
-          <div class="project__media">
-            <img src="immagine%20di%20riferimento/manifesto%20urbex.jpg" alt="URBEX — manifesto in collage giallo e nero">
-          </div>
-          <div class="project__body">
-            <div class="project__top">
-              <span class="project__index">01 / 05</span>
-              <span class="project__cat">Manifesto · Collage</span>
+          <div class="row gx-5 gx-xl-6 gy-4 align-items-center">
+            <div class="col-12 col-lg-6">
+              <div class="project__media">
+                <img src="assets/img/manifesto%20urbex.jpg" alt="URBEX — manifesto in collage giallo e nero">
+              </div>
             </div>
-            <h3 class="project__title">URBEX</h3>
-            <ul class="chips">
-              <li>Collage</li><li>Poster</li><li>Ricerca</li>
-            </ul>
-            <p class="project__desc">
-              Manifesto realizzato con collage di riviste e cocci di
-              ceramica, nato da uno studio sul neologismo URBEX: da dove
-              deriva, le prime citazioni sui social e quanto viene usato
-              nella società attuale.
-            </p>
-            <a href="#" class="link-arrow">Vedi progetto <span>→</span></a>
+            <div class="col-12 col-lg-6 project__body">
+              <div class="project__top">
+                <span class="project__index">01 / 05</span>
+                <span class="project__cat">Manifesto · Collage</span>
+              </div>
+              <h3 class="project__title">URBEX</h3>
+              <ul class="chips">
+                <li>Collage</li><li>Poster</li><li>Ricerca</li>
+              </ul>
+              <p class="project__desc">
+                Manifesto realizzato con collage di riviste e cocci di
+                ceramica, nato da uno studio sul neologismo URBEX: da dove
+                deriva, le prime citazioni sui social e quanto viene usato
+                nella società attuale.
+              </p>
+              <a href="#" class="link-arrow"><span class="link-arrow__text">Vedi progetto</span> <span class="link-arrow__icon" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </article>
 
         <article class="project">
-          <div class="project__media">
-            <img src="immagine%20di%20riferimento/fuoco%20occulto.png" alt="Fuoco Occulto — composizione tipografica in bianco e nero">
-          </div>
-          <div class="project__body">
-            <div class="project__top">
-              <span class="project__index">02 / 05</span>
-              <span class="project__cat">Manifesto · Serie URBEX</span>
+          <div class="row gx-5 gx-xl-6 gy-4 align-items-center">
+            <div class="col-12 col-lg-6">
+              <div class="project__media">
+                <img src="assets/img/fuoco%20occulto.png" alt="Fuoco Occulto — composizione tipografica in bianco e nero">
+              </div>
             </div>
-            <h3 class="project__title">Fuoco Occulto</h3>
-            <ul class="chips">
-              <li>Poster</li><li>Tipografia</li>
-            </ul>
-            <p class="project__desc">
-              Secondo manifesto della serie URBEX: la stessa ricerca sul
-              neologismo tradotta in una composizione tipografica in
-              bianco e nero.
-            </p>
-            <a href="#" class="link-arrow">Vedi progetto <span>→</span></a>
+            <div class="col-12 col-lg-6 project__body">
+              <div class="project__top">
+                <span class="project__index">02 / 05</span>
+                <span class="project__cat">Manifesto</span>
+              </div>
+              <h3 class="project__title">Fuoco Occulto</h3>
+              <ul class="chips">
+                <li>Poster</li><li>Tipografia</li><li>Scanning</li><li>Fatto manualmente</li>
+              </ul>
+              <p class="project__desc">
+                Manifesto realizzato dopo lo studio sulla parola “fuoco”.
+                Realizzato tramite carboncino su diversi fogli di carta,
+                scanner e post-produzione.
+              </p>
+              <a href="#" class="link-arrow"><span class="link-arrow__text">Vedi progetto</span> <span class="link-arrow__icon" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </article>
 
         <article class="project">
-          <div class="project__media">
-            <img src="immagine%20di%20riferimento/curch_london.jpg" alt="Checkmate — foto di una chiesa a Londra rielaborata">
-          </div>
-          <div class="project__body">
-            <div class="project__top">
-              <span class="project__index">03 / 05</span>
-              <span class="project__cat">Fotografia · Editing</span>
+          <div class="row gx-5 gx-xl-6 gy-4 align-items-center">
+            <div class="col-12 col-lg-6">
+              <div class="project__media">
+                <img src="assets/img/curch_london.jpg" alt="Checkmate — foto di una chiesa a Londra rielaborata">
+              </div>
             </div>
-            <h3 class="project__title">Checkmate</h3>
-            <ul class="chips">
-              <li>Fotografia</li><li>Photo editing</li>
-            </ul>
-            <p class="project__desc">
-              Edit di una foto scattata a Londra a una delle chiese
-              classiche dell’Inghilterra, rielaborata con una palette
-              cromatica fuori dal reale.
-            </p>
-            <a href="#" class="link-arrow">Vedi progetto <span>→</span></a>
+            <div class="col-12 col-lg-6 project__body">
+              <div class="project__top">
+                <span class="project__index">03 / 05</span>
+                <span class="project__cat">Fotografia · Editing</span>
+              </div>
+              <h3 class="project__title">Checkmate</h3>
+              <ul class="chips">
+                <li>Fotografia</li><li>Photo editing</li>
+              </ul>
+              <p class="project__desc">
+                Edit di una foto scattata a Londra a una delle chiese
+                classiche dell’Inghilterra, rielaborata con una palette
+                cromatica fuori dal reale.
+              </p>
+              <a href="#" class="link-arrow"><span class="link-arrow__text">Vedi progetto</span> <span class="link-arrow__icon" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <!-- Foto in più: nascoste nella pagina, si vedono solo da "Vedi progetto" -->
+          <div class="project__extra" hidden>
+            <img src="assets/img/ponte_italy.jpg" alt="Checkmate — canale tra pareti di roccia con un ponte in ferro, rielaborato a riquadri di colore" loading="lazy">
+            <img src="assets/img/Tavola%20disegno%201-100.jpg" alt="Checkmate — piramide del Louvre rielaborata a riquadri di colore" loading="lazy">
           </div>
         </article>
 
         <article class="project">
-          <div class="project__media">
-            <img src="immagine%20di%20riferimento/orso%203D.jpg" alt="The Bear — tappo per tipologia di cera d'api modellato in 3D">
-          </div>
-          <div class="project__body">
-            <div class="project__top">
-              <span class="project__index">04 / 05</span>
-              <span class="project__cat">Product · 3D</span>
+          <div class="row gx-5 gx-xl-6 gy-4 align-items-center">
+            <div class="col-12 col-lg-6">
+              <div class="project__media project__media--top project__media--light">
+                <img src="assets/img/tappi%20cera.JPG" alt="WaxCaps — tappi in cera d’api di forme diverse su bottiglie di vetro">
+              </div>
             </div>
-            <h3 class="project__title">The Bear</h3>
-            <ul class="chips">
-              <li>Blender</li><li>Rhinoceros 8</li><li>Product</li>
-            </ul>
-            <p class="project__desc">
-              Decoro per una nuova tipologia di tappo in cera d’api.
-              “The Bear” è stato modellato in 3D con Blender e Rhinoceros 8.
-            </p>
-            <a href="#" class="link-arrow">Vedi progetto <span>→</span></a>
+            <div class="col-12 col-lg-6 project__body">
+              <div class="project__top">
+                <span class="project__index">04 / 05</span>
+                <span class="project__cat">Product · 3D</span>
+              </div>
+              <h3 class="project__title">WaxCaps</h3>
+              <ul class="chips">
+                <li>Rhinoceros 8</li><li>Product design</li>
+              </ul>
+              <p class="project__desc">
+                Progettazione di un nuovo tappo “universale” ed “aromatico”
+                realizzato completamente in cera d’api riciclata. Questo tappo è stato pensato per essere utilizzato su bottiglie di vetro di qualsiasi forma e dimensione, con l’obiettivo di ridurre l’uso della plastica e migliorare la conservazione del prodotto, permettendo anche di assorbine la fragranza del liquido che la contiene.
+              </p>
+              <a href="#" class="link-arrow"><span class="link-arrow__text">Vedi progetto</span> <span class="link-arrow__icon" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <!-- Foto in più: nascoste nella pagina, si vedono solo da "Vedi progetto" -->
+          <div class="project__extra" hidden>
+            <img src="assets/img/naso.JPG" alt="WaxCaps — un ragazzo annusa il tappo in cera d’api tenendolo tra le dita" loading="lazy">
+            <img src="assets/img/mano%20e%20tappo.JPG" alt="WaxCaps — mano che tiene un tappo in cera d’api a gradini" loading="lazy">
           </div>
         </article>
 
         <article class="project">
-          <div class="project__media">
-            <img src="immagine%20di%20riferimento/moschino%202.0.jpg" alt="M0schin0 2.0 — render 3D di un profumo">
-          </div>
-          <div class="project__body">
-            <div class="project__top">
-              <span class="project__index">05 / 05</span>
-              <span class="project__cat">3D · Render</span>
+          <div class="row gx-5 gx-xl-6 gy-4 align-items-center">
+            <div class="col-12 col-lg-6">
+              <div class="project__media">
+                <img src="assets/img/moschino%202.0.jpg" alt="M0schin0 2.0 — render 3D di un profumo">
+              </div>
             </div>
-            <h3 class="project__title">M0schin0 2.0</h3>
-            <ul class="chips">
-              <li>Blender</li><li>3D</li><li>Packaging</li>
-            </ul>
-            <p class="project__desc">
-              Un profumo inedito del marchio Moschino, modellato e
-              renderizzato interamente in Blender.
-            </p>
-            <a href="#" class="link-arrow">Vedi progetto <span>→</span></a>
+            <div class="col-12 col-lg-6 project__body">
+              <div class="project__top">
+                <span class="project__index">05 / 05</span>
+                <span class="project__cat">3D · Render</span>
+              </div>
+              <h3 class="project__title">M0schin0 2.0</h3>
+              <ul class="chips">
+                <li>Blender</li><li>3D</li><li>Packaging</li>
+              </ul>
+              <p class="project__desc">
+                Un profumo inedito del marchio Moschino, modellato e
+                renderizzato interamente in Blender.
+              </p>
+              <a href="#" class="link-arrow"><span class="link-arrow__text">Vedi progetto</span> <span class="link-arrow__icon" aria-hidden="true">→</span></a>
+            </div>
           </div>
         </article>
+
       </div>
     </section>
 
     <!-- ============ PASSIONI ============ -->
     <section class="passions" id="passioni">
       <div class="container">
-        <div class="passions__head">
-          <div>
+
+        <div class="passions__head row gx-6 gy-4">
+          <div class="col-12 col-lg-6">
             <p class="eyebrow">(03) Passioni</p>
             <h2 class="display">Passioni</h2>
             <p class="script">&amp; metodo</p>
           </div>
-          <div class="passions__text">
+          <div class="col-12 col-lg-6 passions__text">
             <p>
-              Le mie passioni principali sono la modellazione 3D, la grafica
-              su Illustrator, l’editing video e la fotografia. Per ognuna
-              realizzo spesso bozzetti su carta o su tablet, per fare i miei
-              lavori nel modo più preciso possibile.
-            </p>
-            <p class="muted">
-              Sono attratto soprattutto da tutto ciò che si può creare con i
-              programmi 3D, dalla grafica pubblicitaria e dal design del prodotto.
+              Le mie principali aree di interesse sono la modellazione 3D,
+              la grafica vettoriale, il video editing e la fotografia.
+              Affronto ogni progetto partendo da studi e bozzetti su carta
+              o tablet, un metodo che mi permette di curare precisione,
+              struttura e coerenza visiva.
+              Sono particolarmente orientato verso le potenzialità del 3D,
+              la grafica pubblicitaria e il design di prodotto.
             </p>
           </div>
         </div>
 
-        <div class="cards">
-          <div class="card">
-            <span class="card__num">01</span>
-            <h3>Modellazione 3D</h3>
-            <p>Blender, Rhinoceros 8. Prodotti, render e concept.</p>
+        <div class="cards row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card align-items-center justify-content-center text-center">
+              <span class="card__num">01</span>
+              <h3>Modellazione 3D</h3>
+              <p>Blender, Rhinoceros 8. Prodotti, render e concept.</p>
+            </div>
           </div>
-          <div class="card">
-            <span class="card__num">02</span>
-            <h3>Grafica</h3>
-            <p>Illustrator, manifesti, collage e tipografia.</p>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card align-items-center justify-content-center text-center">
+              <span class="card__num">02</span>
+              <h3>Grafica</h3>
+              <p>Illustrator, manifesti, collage e tipografia.</p>
+            </div>
           </div>
-          <div class="card">
-            <span class="card__num">03</span>
-            <h3>Fotografia</h3>
-            <p>Scatto e post-produzione, dall’architettura al ritratto.</p>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card align-items-center justify-content-center text-center">
+              <span class="card__num">03</span>
+              <h3>Fotografia</h3>
+              <p>Scatto e post-produzione, dall’architettura al ritratto.</p>
+            </div>
           </div>
-          <div class="card">
-            <span class="card__num">04</span>
-            <h3>Video editing</h3>
-            <p>Montaggio e contenuti per la comunicazione visiva.</p>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card align-items-center justify-content-center text-center">
+              <span class="card__num">04</span>
+              <h3>Video editing</h3>
+              <p>Montaggio e contenuti per la comunicazione visiva.</p>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
     <!-- ============ CONTATTI ============ -->
     <section class="contact" id="contatti">
       <div class="container">
-        <p class="eyebrow">(04) Contatti</p>
-        <h2 class="contact__title">
-          Hai un progetto<br>
-          in mente? <em>Parliamone.</em>
-        </h2>
-        <div class="contact__actions">
-          <a href="mailto:leonza09.lz@gmail.com" class="btn btn--outline">
-            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
-              <path d="M2.5 7.5 12 13.5l9.5-6"/>
-              <path d="M5.5 19V9.5M18.5 19V9.5"/>
-            </svg>
-            leonza09.lz@gmail.com
-          </a>
-          <a href="https://www.instagram.com/madeby_leonard/" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
-            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="5"/>
-              <circle cx="12" cy="12" r="4.2"/>
-              <circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"/>
-            </svg>
-            @madeby_leonard <span class="arrow">↗</span>
-          </a>
+        <div class="row">
+          <div class="col-12">
+            <p class="eyebrow">(04) Contatti</p>
+            <h2 class="contact__title">
+              Hai un progetto<br>
+              in mente? <em>Parliamone.</em>
+            </h2>
+            <div class="contact__actions">
+              <a href="mailto:leonza09.lz@gmail.com" class="btn btn--outline">
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+                  <path d="M2.5 7.5 12 13.5l9.5-6"/>
+                  <path d="M5.5 19V9.5M18.5 19V9.5"/>
+                </svg>
+                leonza09.lz@gmail.com
+              </a>
+              <a href="https://www.instagram.com/madeby_leonard/" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+                <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="5"/>
+                  <circle cx="12" cy="12" r="4.2"/>
+                  <circle cx="17.3" cy="6.7" r=".6" fill="currentColor" stroke="none"/>
+                </svg>
+                @madeby_leonard <span class="arrow">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -353,15 +408,23 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer__inner">
-      <span class="footer__copy">© 2026 Leonard Zaharia</span>
-      <nav class="footer__nav">
-        <a href="#chi-sono">Chi sono</a>
-        <a href="#lavori">Cosa faccio</a>
-        <a href="#passioni">Passioni</a>
-      </nav>
-      <div class="footer__legal">
-        <a href="#">Privacy policy</a>
-        <a href="#">Cookies policy</a>
+      <div class="row gy-3 align-items-center justify-content-between">
+        <div class="col-12 col-lg-auto">
+          <span class="footer__copy">© 2026 Leonard Zaharia</span>
+        </div>
+        <div class="col-12 col-lg-auto">
+          <nav class="footer__nav">
+            <a href="#chi-sono">Chi sono</a>
+            <a href="#lavori">Cosa faccio</a>
+            <a href="#passioni">Passioni</a>
+          </nav>
+        </div>
+        <div class="col-12 col-lg-auto">
+          <div class="footer__legal">
+            <a href="#">Privacy policy</a>
+            <a href="#">Cookies policy</a>
+          </div>
+        </div>
       </div>
     </div>
   </footer>
@@ -373,6 +436,6 @@
     </svg>
   </button>
 
-  <script src="java%20classica.js"></script>
+  <script src="js/classica.js"></script>
 </body>
 </html>
