@@ -37,19 +37,19 @@ Font, colori e stili di testo sono descritti in docs/STILE.txt.
 
 Immagini in assets/img/ e dove compaiono:
 
-  magshot leo2.png      Foto ritratto nella hero (sezione "Chi sono")
+  magshot leo2.jpg      Foto ritratto nella hero (sezione "Chi sono")
   manifesto urbex.jpg   Progetto 01 — URBEX
-  fuoco occulto.png     Progetto 02 — Fuoco Occulto
+  fuoco occulto.jpg     Progetto 02 — Fuoco Occulto
   curch_london.jpg      Progetto 03 — Checkmate (foto principale)
   ponte_italy.jpg       Progetto 03 — Checkmate (solo in galleria)
   Tavola disegno 1-100.jpg  Progetto 03 — Checkmate (solo in galleria)
-  tappi cera.JPG        Progetto 04 — WaxCaps (foto principale)
-  naso.JPG              Progetto 04 — WaxCaps (solo in galleria)
-  mano e tappo.JPG      Progetto 04 — WaxCaps (solo in galleria)
+  tappi cera.jpg        Progetto 04 — WaxCaps (foto principale)
+  naso.jpg              Progetto 04 — WaxCaps (solo in galleria)
+  mano e tappo.jpg      Progetto 04 — WaxCaps (solo in galleria)
   moschino 2.0.jpg      Progetto 05 — M0schin0 2.0
 
 Attenzione: alcuni nomi contengono spazi. Nell'HTML lo spazio va
-scritto come %20 (es. assets/img/tappi%20cera.JPG).
+scritto come %20 (es. assets/img/tappi%20cera.jpg).
 
 Ordine di caricamento nel <head>: fonts.css, poi bootstrap-grid.css,
 poi classica.css. Il sito non carica nulla da server esterni. L'ordine conta: classica.css viene dopo e può
