@@ -73,11 +73,12 @@ testo grande almeno 3:1. Valori misurati:
 Se cambi un colore, ricontrolla il rapporto (es. webaim.org/resources/contrastchecker).
 
 Passaggio del mouse: tutto ciò che si clicca diventa rosso (--red) —
-logo, menu, "Vedi progetto", pulsanti "Contattami" ed email/Instagram,
+menu, "Vedi progetto", pulsanti "Contattami" ed email/Instagram,
 link del footer, pulsanti del menu accessibilità e della galleria.
 Le scritte diventano rosse; i pulsanti prendono il fondo rosso con il
 testo in --white. Sul fondo nero del footer si usa #ff5a52 (contrasto).
-Testi e immagini non cliccabili non cambiano.
+Testi e immagini non cliccabili non cambiano. Eccezione: il logo resta
+com'è ("MADEBY" nero, "LEONARD" rosso).
 
 2.2 Colori scritti direttamente nel CSS (non variabili)
 
