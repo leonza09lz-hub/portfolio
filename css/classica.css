@@ -7,9 +7,9 @@
   --white: #ffffff;
   --ink: #111111;
   --text: #1a1a1a;
-  --muted: #6b6b6b;
+  --muted: #636363;   /* 5:1 su --bg (minimo WCAG 4,5:1) */
   --line: #d9d9d9;
-  --red: #d7231e;
+  --red: #c41e1a;     /* 5:1 su --bg, 5,9:1 col bianco sopra */
   --card: #f2f2f2;
 
   --f-display: "Archivo", "Arial Black", sans-serif;
@@ -259,45 +259,6 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 }
 
 /* =========================================================
-   MARQUEE
-   ========================================================= */
-.marquee {
-  background: var(--ink);
-  color: var(--white);
-  overflow: hidden;
-  padding: 30px 0;
-}
-.marquee__track {
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  width: max-content;
-  padding-left: var(--gutter);
-  animation: marquee 30s linear infinite;
-}
-.marquee span {
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-stretch: 112%;
-  font-size: 34px;
-  line-height: 1;
-  white-space: nowrap;
-}
-.marquee i {
-  font-style: normal;
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-size: 34px;
-  line-height: 1;
-  color: var(--red);
-  /* l'asterisco nel font sta in alto: lo abbassiamo al centro delle scritte */
-  transform: translateY(.25em);
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
-
-/* =========================================================
    LAVORI
    ========================================================= */
 .works { padding: 136px 0 96px; }
@@ -469,6 +430,11 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* =========================================================
    CONTATTI
    ========================================================= */
+/* sul fondo nero dei contatti il rosso scuro non basta (3,7:1):
+   rosso chiaro, 6:1 o più, come in modalità scura */
+.contact .eyebrow,
+.contact .contact__title em { color: #ff5a52; }
+
 .contact {
   background: var(--ink);
   color: var(--white);
@@ -802,10 +768,8 @@ body.a11y-dark {
   --red: #ff5a52;
 }
 .a11y-dark .header { background: rgba(18, 18, 18, .92); }
-.a11y-dark .marquee,
 .a11y-dark .contact,
 .a11y-dark .footer { background: #000; }
-.a11y-dark .marquee span,
 .a11y-dark .contact,
 .a11y-dark .footer__nav a { color: #f2f2f2; }
 .a11y-dark .btn--dark,
@@ -902,8 +866,6 @@ body.a11y-readable {
 }
 html:has(.a11y-nomotion) { scroll-behavior: auto; }
 .a11y-nomotion .reveal { opacity: 1; transform: none; }
-.a11y-nomotion .marquee__track { flex-wrap: wrap; width: auto; row-gap: 12px; }
-.a11y-nomotion .marquee__track > :nth-child(n + 11) { display: none; }
 
 @media (max-width: 575.98px) {
   .a11y__toggle { width: 44px; height: 48px; top: auto; bottom: 16px; transform: none; }
@@ -1125,9 +1087,6 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
   .project__desc,
   .section-head__lead { font-size: 17px; }
 
-  .marquee span,
-  .marquee i { font-size: 24px; }
-
   .works,
   .passions,
   .contact { padding: 88px 0; }
@@ -1148,7 +1107,6 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee__track,
   .badge__dot { animation: none; }
   * { transition: none !important; }
 }

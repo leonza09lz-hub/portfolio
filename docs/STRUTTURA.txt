@@ -69,7 +69,6 @@ Lo script js/classica.js è caricato in fondo al <body>.
                                                   Resta fisso in alto (sticky)
   Hero                 .hero  #chi-sono           Badge, nome, sottotitolo, presentazione,
                                                   tre dati (Base/Focus/Strumenti), foto
-  Marquee              .marquee                   Fascia nera con parole che scorrono
   Lavori               .works  #lavori            Intestazione + 5 progetti (.project)
   Passioni             .passions  #passioni       Testo + 4 card (.card)
   Contatti             .contact  #contatti        Titolo grande + pulsanti email e Instagram
@@ -142,7 +141,7 @@ Il .container è personalizzato in classica.css: margini laterali di
 contenuto largo al massimo 1312px (variabile --container).
 
 Elementi NON fatti con la griglia (usano flexbox, perché sono
-componenti in riga e non colonne): header, marquee, i tre dati della
+componenti in riga e non colonne): header, i tre dati della
 hero, le chip, i pulsanti dei contatti, il pannello accessibilità.
 
 Regola importante: bordi e padding vanno messi su un elemento che
@@ -164,17 +163,16 @@ ordine:
    5. Bottoni             .btn, .btn--dark, .btn--red, .btn--outline
    6. HEADER
    7. HERO
-   8. MARQUEE             Animazione @keyframes marquee (30 secondi)
-   9. LAVORI              .section-head, .project, .chips, .link-arrow
-  10. PASSIONI            .passions__text, .cards, .card
-  11. CONTATTI
-  12. FOOTER
-  13. STATI DAL JS        Classi aggiunte dallo script (vedi punto 5)
-  14. ACCESSIBILITÀ       Pannello + effetti di ogni opzione sulla pagina
-  15. TORNA SU
-  16. LIGHTBOX
-  17. RESPONSIVE          Regole per schermi sotto 992px e sotto 576px
-  18. prefers-reduced-motion  Ferma le animazioni se il sistema lo chiede
+   8. LAVORI              .section-head, .project, .chips, .link-arrow
+   9. PASSIONI            .passions__text, .cards, .card
+  10. CONTATTI
+  11. FOOTER
+  12. STATI DAL JS        Classi aggiunte dallo script (vedi punto 5)
+  13. ACCESSIBILITÀ       Pannello + effetti di ogni opzione sulla pagina
+  14. TORNA SU
+  15. LIGHTBOX
+  16. RESPONSIVE          Regole per schermi sotto 992px e sotto 576px
+  17. prefers-reduced-motion  Ferma le animazioni se il sistema lo chiede
 
 Nomi delle classi: si segue lo schema BEM.
   .blocco               es. .project

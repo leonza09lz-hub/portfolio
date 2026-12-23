@@ -29,7 +29,7 @@ Se un file manca, il browser usa i font di riserva indicati sotto.
 A cosa serve ciascuno:
 
   Archivo           Titoli grandi: nome nella hero, titoli di sezione,
-                    titoli dei progetti, card, scritte del marquee,
+                    titoli dei progetti, card,
                     titolo dei contatti. Usato sempre in peso 800–900 e
                     allargato (font-stretch: 112%).
   Inter             Testo normale: paragrafi, pulsanti, descrizioni.
@@ -56,14 +56,21 @@ A cosa serve ciascuno:
   ---------   -------   ---------------------------------------------
   --bg        #ececec   Sfondo della pagina (grigio chiarissimo)
   --white     #ffffff   Sfondo sezione Passioni, badge, etichette
-  --ink       #111111   Nero principale: titoli, marquee, sezione
+  --ink       #111111   Nero principale: titoli, sezione
                         Contatti, footer, pulsante "Contattami"
   --text      #1a1a1a   Colore del testo di base
-  --muted     #6b6b6b   Testo secondario: introduzioni, descrizioni
+  --muted     #636363   Testo secondario: introduzioni, descrizioni
   --line      #d9d9d9   Linee divisorie e bordi sottili
-  --red       #d7231e   Colore d'accento: eyebrow, punto del badge,
-                        asterischi del marquee, frecce, corsivi, "torna su"
+  --red       #c41e1a   Colore d'accento: eyebrow, punto del badge,
+                        frecce, corsivi, "torna su"
   --card      #f2f2f2   Sfondo delle card nella sezione Passioni
+
+Contrasto (WCAG AA): ogni testo ha almeno 4,5:1 col suo sfondo, il
+testo grande almeno 3:1. Valori misurati:
+  modalità chiara  --muted su --bg 5,1   --red su --bg 5,0
+                   bianco su --red 5,9   #ff5a52 su nero (contatti) 6+
+  modalità scura   --muted su --bg 9,1   --red su --card 4,9
+Se cambi un colore, ricontrolla il rapporto (es. webaim.org/resources/contrastchecker).
 
 2.2 Colori scritti direttamente nel CSS (non variabili)
 
@@ -84,7 +91,7 @@ A cosa serve ciascuno:
   le variabili diventano
     --bg #121212   --white #1c1c1c   --text / --ink #f2f2f2
     --muted #b5b5b5   --line #3a3a3a   --card #262626   --red #ff5a52
-    (marquee, contatti e footer passano a #000000)
+    (contatti e footer passano a #000000)
 
   Contrasto elevato (body.a11y-contrast): le variabili diventano
     --bg #ffffff   --text / --ink / --muted / --line #000000
@@ -105,7 +112,6 @@ larghezza della finestra, ma non scende sotto "min" e non supera "max".
   Titolo contatti (h2)     Archivo           clamp(56px, 9vw, 130px)    900   interlinea .93, spaziatura -0.04em
   Titolo sezione .display  Archivo           clamp(56px, 7.4vw, 108px)  900   interlinea .95, spaziatura -0.035em
   Titolo progetto (h3)     Archivo           clamp(40px, 4.4vw, 64px)   900   interlinea 1, spaziatura -0.03em
-  Scritte marquee          Archivo           34px (24px su telefono)    800   su una riga
   Titolo card (h3)         Archivo           26px                       900   spaziatura -0.02em
   Sottotitolo hero         Instrument Serif  clamp(28px, 3.4vw, 48px)   400   corsivo, rosso
   "& metodo" (.script)     Instrument Serif  clamp(44px, 5vw, 72px)     400   corsivo, rosso
@@ -135,7 +141,6 @@ quattro i font con Verdana/Tahoma e toglie corsivi e allargamenti.
   ↗   freccia nei pulsanti "Contattami" e "@madeby_leonard"
   →   freccia nel cerchio rosso di "Vedi progetto" e nella lightbox
   ←   freccia "foto precedente" nella lightbox
-  *   separatore rosso tra le parole del marquee
   —   lineetta lunga (logo "MADEBY—LEONARD", testi)
   ·   punto mediano tra le voci (es. "3D · Grafica · Prodotto")
   ✕   chiusura del pannello accessibilità e della lightbox
