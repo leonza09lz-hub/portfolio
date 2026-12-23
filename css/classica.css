@@ -118,7 +118,21 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   padding: 22px 32px;
   font-size: 18px;
 }
-.btn--outline:hover { background: var(--white); color: var(--ink); }
+/* elementi cliccabili: al passaggio del mouse diventano rossi (--red);
+   sul rosso il testo usa --white (bianco, o quasi nero in modalità scura)
+   per restare leggibile */
+.btn--dark:hover,
+.btn--dark:focus-visible,
+.a11y-dark .btn--dark:hover,
+.a11y-dark .btn--dark:focus-visible,
+.btn--outline:hover,
+.btn--outline:focus-visible,
+.a11y-dark .btn--outline:hover,
+.a11y-dark .btn--outline:focus-visible {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
 
 /* =========================================================
    HEADER
@@ -145,6 +159,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   color: var(--ink);
 }
 .logo span { color: var(--red); }
+.logo { transition: color .2s; }
+.logo:hover,
+.logo:focus-visible { color: var(--red); }
 
 .nav { display: flex; gap: 40px; }
 .nav a {
@@ -155,12 +172,13 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   color: var(--ink);
   transition: color .2s;
 }
-.nav a:hover { color: var(--red); }
+.nav a:hover,
+.nav a:focus-visible { color: var(--red); }
 
 /* =========================================================
    HERO
    ========================================================= */
-.hero { padding: 80px 0 96px; }
+.hero { padding: 80px 0 48px; }   /* sotto: meno spazio prima di "Lavori" */
 
 .hero__text { padding-top: 22px; }
 
@@ -261,7 +279,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 /* =========================================================
    LAVORI
    ========================================================= */
-.works { padding: 136px 0 96px; }
+.works { padding: 64px 0 96px; }
 
 .section-head {
   padding-bottom: 76px;
@@ -373,6 +391,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   transition: transform .25s ease;
 }
 .link-arrow:hover .link-arrow__icon { transform: translateX(4px); }
+.link-arrow:hover .link-arrow__text,
+.link-arrow:focus-visible .link-arrow__text { color: var(--red); }
 
 /* =========================================================
    PASSIONI
@@ -502,7 +522,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .footer__nav,
 .footer__legal { display: flex; gap: 32px; }
 .footer__legal { gap: 24px; }
-.footer a:hover { color: var(--red); }
+/* footer su fondo nero: rosso chiaro, così il contrasto resta sopra 4,5:1 */
+.footer a:hover,
+.footer a:focus-visible { color: #ff5a52; }
 
 /* =========================================================
    STATI GESTITI DAL JAVASCRIPT
@@ -547,6 +569,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .nav-toggle span:last-child  { top: 25px; }
 .menu-open .nav-toggle span:first-child { top: 21px; transform: rotate(45deg); }
 .menu-open .nav-toggle span:last-child  { top: 21px; transform: rotate(-45deg); }
+.nav-toggle:hover { border-color: var(--red); }
+.nav-toggle:hover span { background: var(--red); }
 
 /* =========================================================
    ACCESSIBILITÀ — pannello
@@ -589,7 +613,8 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
   transition: background .2s ease, width .2s ease;
 }
-.a11y__toggle:hover { background: var(--red); width: 58px; }
+.a11y__toggle:hover,
+.a11y-dark .a11y__toggle:hover { background: var(--red); color: var(--white); width: 58px; }
 .a11y__toggle svg { width: 28px; height: 28px; }
 
 .a11y__panel {
@@ -641,7 +666,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   color: var(--ink);
   cursor: pointer;
 }
-.a11y__close:hover { background: var(--ink); color: var(--white); }
+.a11y__close:hover { background: var(--red); border-color: var(--red); color: var(--white); }
 
 .a11y__label {
   font-family: var(--f-mono);
@@ -671,7 +696,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   font-size: 16px;
   cursor: pointer;
 }
-.a11y__size button:hover { background: var(--ink); color: var(--white); }
+.a11y__size button:hover:not(:disabled) { background: var(--red); color: var(--white); }
 .a11y__size button:disabled { opacity: .35; cursor: not-allowed; }
 .a11y__size-value { font-weight: 600; font-size: 16px; }
 
@@ -700,7 +725,7 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
   cursor: pointer;
   transition: border-color .2s ease, background .2s ease, color .2s ease;
 }
-.a11y__opt:hover { border-color: var(--ink); }
+.a11y__opt:hover { border-color: var(--red); }
 .a11y__opt[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
@@ -775,12 +800,9 @@ body.a11y-dark {
 .a11y-dark .btn--dark,
 .a11y-dark .to-top:hover { background: #f2f2f2; color: #121212; }
 .a11y-dark .btn--outline { color: #f2f2f2; }
-.a11y-dark .btn--outline:hover { background: #f2f2f2; color: #121212; }
 .a11y-dark .a11y__toggle { background: #f2f2f2; color: #121212; }
 .a11y-dark .lightbox__close { color: #f2f2f2; }
 .a11y-dark .a11y__opt[aria-pressed="true"] { color: #121212; }
-.a11y-dark .a11y__close:hover,
-.a11y-dark .a11y__size button:hover { color: #121212; }
 
 /* Scala di grigi */
 .a11y-grayscale .header,
@@ -997,9 +1019,11 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
   cursor: pointer;
   transition: background .2s ease, border-color .2s ease;
 }
-.lightbox__close:hover {
+.lightbox__close:hover,
+.a11y-dark .lightbox__close:hover {
   background: var(--red);
   border-color: var(--red);
+  color: var(--white);
 }
 
 /* telefono: troppo stretto per affiancarle, le foto vanno una sotto l'altra e si scorre */
@@ -1074,7 +1098,7 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
   .logo { font-size: 14px; }
   .btn--dark { padding: 11px 18px; font-size: 14px; }
 
-  .hero { padding: 48px 0 64px; }
+  .hero { padding: 48px 0 40px; }
   .badge { font-size: 10px; line-height: 1.4; }
 
   /* titoli grandi: legati alla larghezza dello schermo, così le parole
@@ -1090,6 +1114,7 @@ html:has(.a11y-nomotion) { scroll-behavior: auto; }
   .works,
   .passions,
   .contact { padding: 88px 0; }
+  .works { padding-top: 48px; }   /* più vicino alla hero */
 
   .section-head  { padding-bottom: 48px; }
   .passions__text { font-size: 18px; }
